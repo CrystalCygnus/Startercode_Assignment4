@@ -7,3 +7,9 @@ name="movie-booking-system"
 version="1.0.0"
 description="Assignment starter repository"
 readme="README.md"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = [
+    "tests/integration",
+]
