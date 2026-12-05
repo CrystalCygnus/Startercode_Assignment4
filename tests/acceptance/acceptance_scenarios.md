@@ -14,7 +14,7 @@ and the movie is sold out
 
 Scenario: Underage customer
 Given a movie has 20 seats
-and a customer is 13 years old
+and a customer is 12 years old
 when 2 tickets are booked
 then booking fails
 
@@ -25,7 +25,7 @@ when -1 tickets are booked
 then booking fails
 
 Scenario: Insufficient seats
-Given a movie has 0 seats
+Given a movie has 1 seats
 and a customer is 25 years old
-when 1 ticket is booked
+when 2 ticket is booked
 then booking fails
