@@ -27,5 +27,11 @@ then booking fails
 Scenario: Insufficient seats
 Given a movie has 1 seats
 and a customer is 25 years old
-when 2 ticket is booked
+when 2 tickets are booked
+then booking fails
+
+Scenario: Movie sold out
+Given a movie has 1 seats
+and a customer is 25 years old
+when 1 ticket is booked
 then booking fails

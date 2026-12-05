@@ -64,3 +64,16 @@ def test_failure_insufficient_seats():
     assert result["success"] is False
     assert driver.purchase_message(result) == "Not enough seats available"
     assert driver.space_in_movie(original_seats, movie5)
+
+def test_failure_sold_out():
+    original_seats = 0
+    ticket_count = 2
+    customer6 = customer.Customer("Jane", 25)
+    movie6 = movie.Movie("Movie6", original_seats)
+    driver = testing_driver.MovieBookingDriver
+
+    result = driver.get_ticket(customer6, movie6, ticket_count)
+
+    assert result["success"] is False
+    assert driver.purchase_message(result) == "Movie sold out"
+    assert driver.space_in_movie(original_seats, movie6)
